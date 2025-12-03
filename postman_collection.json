@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Reservation - Partial",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"admin\",\"password\":\"admin123\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/events",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Sample\",\"capacity\":10}"
+        }
+      }
+    },
+    {
+      "name": "Get Event",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/events/:id"
+      }
+    },
+    {
+      "name": "Create Hold",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/reservations/hold",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\":\"<paste_event_id>\"}"
+        }
+      }
+    }
+  ]
+}
